@@ -1,0 +1,272 @@
+[
+  {
+    "id": "II.10",
+    "category": "Regulatory Role",
+    "citation": "ICH E6(R3), Section II, Principle 10 \u2014 p.6",
+    "sourcePage": 6,
+    "title": "Principle 10 \u2014 Roles & Responsibilities",
+    "summary": "Roles and responsibilities must be clear and documented. Sponsors and investigators retain overall responsibility for their activities even when tasks are transferred or delegated to others.",
+    "appliesToRole": "This is the DOA log and delegation of task log, in principle form. Delegating a task never delegates away accountability \u2014 relevant every time you process an APL change.",
+    "keywords": ["roles", "responsibilities", "delegation", "doa", "accountability"]
+  },
+  {
+    "id": "A1.1",
+    "category": "Regulatory Role",
+    "citation": "ICH E6(R3), Annex 1 \u00a71 \u2014 p.7",
+    "sourcePage": 7,
+    "title": "IRB/IEC \u2014 Purpose",
+    "summary": "The IRB/IEC exists to safeguard the rights, safety, and well-being of trial participants through ethical review, independent of the investigator and sponsor.",
+    "appliesToRole": "The 'why' behind everything on your submissions tracker \u2014 useful to keep in view when a deadline feels like paperwork for its own sake.",
+    "keywords": ["irb", "iec", "ethical review"]
+  },
+  {
+    "id": "A1.2.1",
+    "category": "Regulatory Role",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.1 \u2014 p.11",
+    "sourcePage": 11,
+    "title": "Investigator \u2014 Qualifications & Training",
+    "summary": "The investigator must be qualified by education, training, and experience to conduct the trial, and must provide evidence of those qualifications.",
+    "appliesToRole": "This is why CVs, medical licenses, and training records need to stay current in Complion \u2014 it's the documentary evidence this section requires.",
+    "keywords": ["qualifications", "training", "cv", "license"]
+  },
+  {
+    "id": "A1.2.3",
+    "category": "Regulatory Role",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.3 \u2014 p.12",
+    "sourcePage": 12,
+    "title": "Investigator \u2014 Responsibilities & Delegation",
+    "summary": "The investigator may delegate trial-related activities but retains ultimate responsibility and oversight. Delegates must be qualified and adequately informed, and a record of delegation should be maintained.",
+    "appliesToRole": "Direct textual basis for the DOA log \u2014 this is the section that requires the record you maintain every time someone joins or leaves a study team.",
+    "keywords": ["delegation", "doa", "oversight", "record of delegation"]
+  },
+  {
+    "id": "A1.3.3",
+    "category": "Regulatory Role",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.3 \u2014 p.24",
+    "sourcePage": 24,
+    "title": "Sponsor \u2014 Allocation of Activities",
+    "summary": "Before initiating trial activities, the sponsor should determine roles and allocate trial-related activities accordingly.",
+    "appliesToRole": "Context for why sponsor-provided delegation/role documents exist on external drug studies \u2014 the sponsor has their own version of your DOA process.",
+    "keywords": ["sponsor", "allocation", "roles"]
+  },
+  {
+    "id": "II.3",
+    "category": "Submissions",
+    "citation": "ICH E6(R3), Section II, Principle 3 \u2014 p.4",
+    "sourcePage": 4,
+    "title": "Principle 3 \u2014 IRB/IEC Review",
+    "summary": "Trials must be subject to independent IRB/IEC review, conducted in compliance with a protocol that received prior approval, with periodic (continuing) review thereafter.",
+    "appliesToRole": "The foundation for both your initial submissions and continuing review work \u2014 'periodic review' is the guideline's language for what you track as CR.",
+    "keywords": ["irb review", "continuing review", "periodic review", "approval"]
+  },
+  {
+    "id": "A1.1.1",
+    "category": "Submissions",
+    "citation": "ICH E6(R3), Annex 1 \u00a71.1 \u2014 p.8",
+    "sourcePage": 8,
+    "title": "IRB/IEC \u2014 Submission & Communication",
+    "summary": "Describes how submissions to the IRB/IEC are made \u2014 sometimes combined with the regulatory authority submission, and made by the investigator/institution or the sponsor depending on region.",
+    "appliesToRole": "Relevant to who technically 'submits' on external drug studies \u2014 confirms it can be sponsor-driven rather than always site-initiated.",
+    "keywords": ["submission", "communication", "regulatory authority"]
+  },
+  {
+    "id": "A1.1.2",
+    "category": "Submissions",
+    "citation": "ICH E6(R3), Annex 1 \u00a71.2 \u2014 p.8",
+    "sourcePage": 8,
+    "title": "IRB/IEC \u2014 What Gets Reviewed",
+    "summary": "Lists what the IRB/IEC reviews: protocol and amendments, informed consent materials, the Investigator's Brochure, recruitment materials, compensation plans, safety updates, and investigator CVs.",
+    "appliesToRole": "Essentially your submission-packet checklist \u2014 useful to cross-check against what you're assembling for an initial submission or amendment.",
+    "keywords": ["irb review checklist", "consent materials", "investigator brochure"]
+  },
+  {
+    "id": "A1.2.4",
+    "category": "Submissions",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.4 \u2014 p.12",
+    "sourcePage": 12,
+    "title": "Investigator \u2014 Communication with IRB/IEC",
+    "summary": "Before initiating a trial, the investigator/institution must have documented, dated IRB/IEC approval. Updates to participant information and trial status summaries must also go to the IRB/IEC as required.",
+    "appliesToRole": "Backs up why a study can't open to accrual before approval is fully documented \u2014 and why status updates sometimes need to go to the IRB outside of the CR cycle.",
+    "keywords": ["irb approval", "trial status", "documented approval"]
+  },
+  {
+    "id": "A1.3.8",
+    "category": "Submissions",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.8 \u2014 p.26",
+    "sourcePage": 26,
+    "title": "Sponsor \u2014 Communication with IRB/IEC & Regulatory Authorities",
+    "summary": "Before initiating a trial, the sponsor (or sponsor and investigator) submits required applications to the regulatory authority, and confirms IRB/IEC review status is documented.",
+    "appliesToRole": "The sponsor side of the same submission process \u2014 relevant on external drug studies where the sponsor may be driving parts of the regulatory submission.",
+    "keywords": ["sponsor submission", "regulatory authority", "confirmation of review"]
+  },
+  {
+    "id": "II.8",
+    "category": "Protocol Amendment",
+    "citation": "ICH E6(R3), Section II, Principle 8 \u2014 p.5",
+    "sourcePage": 5,
+    "title": "Principle 8 \u2014 Protocol Requirements",
+    "summary": "Trials must be described in a clear, concise, scientifically sound, and operationally feasible protocol.",
+    "appliesToRole": "Relevant every time an amendment lands \u2014 part of your job is sanity-checking that the revised protocol is actually implementable on your site's timeline.",
+    "keywords": ["protocol", "amendment", "operationally feasible"]
+  },
+  {
+    "id": "A1.1.4",
+    "category": "Protocol Amendment",
+    "citation": "ICH E6(R3), Annex 1 \u00a71.4 \u2014 p.10",
+    "sourcePage": 10,
+    "title": "IRB/IEC \u2014 Procedures for Amendments & Deviations",
+    "summary": "No protocol deviations or changes should be initiated without prior IRB/IEC approval, except to eliminate immediate hazards or for purely logistical/administrative changes. The IRB/IEC must be promptly notified of hazard-related deviations and risk-increasing changes.",
+    "appliesToRole": "This is the rule behind your Post-Activation Implementation Timelines job aide \u2014 amendments need IRB approval before implementation, with a narrow exception for immediate participant safety.",
+    "keywords": ["protocol deviation", "amendment approval", "immediate hazard", "logistical change"]
+  },
+  {
+    "id": "A1.2.5",
+    "category": "Protocol Amendment",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.5 \u2014 p.13",
+    "sourcePage": 13,
+    "title": "Investigator \u2014 Compliance with Protocol",
+    "summary": "The investigator signs the protocol to confirm agreement, must comply with it, and must document all protocol deviations \u2014 explaining important ones and implementing measures to prevent recurrence.",
+    "appliesToRole": "Directly relevant to the reportable events/deviations summary you pull together for every continuing review packet.",
+    "keywords": ["protocol compliance", "deviation", "important deviation"]
+  },
+  {
+    "id": "App.B",
+    "category": "Protocol Amendment",
+    "citation": "ICH E6(R3), Appendix B \u2014 p.58",
+    "sourcePage": 58,
+    "title": "Appendix B \u2014 Clinical Trial Protocol & Protocol Amendment(s)",
+    "summary": "Defines the required content of a protocol and its amendments \u2014 general information, background, objectives, design, population, treatments, assessments, statistics, and more.",
+    "appliesToRole": "A useful checklist when reviewing what actually changed in an amendment and where it falls structurally in the protocol document.",
+    "keywords": ["protocol content", "amendment structure", "appendix b"]
+  },
+  {
+    "id": "A1.2.7",
+    "category": "Safety Reporting",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.7 \u2014 p.14",
+    "sourcePage": 14,
+    "title": "Investigator \u2014 Medical Care & Safety Reporting",
+    "summary": "Adverse events and abnormal safety results must be reported to the sponsor per protocol timelines. All serious adverse events (SAEs) must be reported immediately, with a causality assessment.",
+    "appliesToRole": "This is where the reportable events you compile for continuing review packets come from \u2014 the underlying obligation, not just your own tracking habit.",
+    "keywords": ["adverse event", "sae", "safety reporting", "causality"]
+  },
+  {
+    "id": "A1.1.4-susar",
+    "category": "Safety Reporting",
+    "citation": "ICH E6(R3), Annex 1 \u00a71.4.8 \u2014 p.10",
+    "sourcePage": 10,
+    "title": "IRB/IEC \u2014 Prompt Reporting of Hazards & SUSARs",
+    "summary": "The investigator/institution must promptly report to the IRB/IEC: deviations addressing immediate hazards, risk-increasing changes, all SUSARs, and new information that could affect participant safety.",
+    "appliesToRole": "The IRB side of your safety-reporting obligations \u2014 useful for knowing what the IRB expects to see and by when, separate from sponsor SAE reporting.",
+    "keywords": ["susar", "irb notification", "immediate hazard"]
+  },
+  {
+    "id": "A1.3.13",
+    "category": "Safety Reporting",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.13 \u2014 p.35",
+    "sourcePage": 35,
+    "title": "Sponsor \u2014 Safety Assessment & Reporting",
+    "summary": "The sponsor is responsible for ongoing safety evaluation of the investigational product, aggregating and reviewing safety information, and expedited SUSAR reporting to regulatory authorities per ICH E2A.",
+    "appliesToRole": "Relevant on external drug studies \u2014 explains why sponsor safety letters and IB updates arrive, and what triggers them on the sponsor's end.",
+    "keywords": ["sponsor safety", "susar reporting", "expedited reporting", "ich e2a"]
+  },
+  {
+    "id": "A1.3.13.3",
+    "category": "Safety Reporting",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.13.3 \u2014 p.36",
+    "sourcePage": 36,
+    "title": "Sponsor \u2014 Managing an Immediate Hazard",
+    "summary": "The sponsor must take prompt action on immediate hazards, determine cause, and consider whether the protocol needs amending in response \u2014 submitting to the IRB/IEC and/or regulatory authorities as applicable.",
+    "appliesToRole": "This is the scenario behind an urgent safety amendment \u2014 recognizing when a protocol change is safety-driven helps you prioritize it correctly against standard amendment timelines.",
+    "keywords": ["immediate hazard", "urgent amendment", "safety-driven change"]
+  },
+  {
+    "id": "A1.2.12",
+    "category": "Essential Records",
+    "citation": "ICH E6(R3), Annex 1 \u00a72.12 \u2014 p.21",
+    "sourcePage": 21,
+    "title": "Investigator \u2014 Records",
+    "summary": "The investigator must maintain adequate, attributable, legible, contemporaneous, original, accurate, and complete source records, and retain essential records for the required retention period.",
+    "appliesToRole": "The ALCOA-C-style standard (attributable, legible, contemporaneous, original, accurate, complete) behind everything in your regulatory binder \u2014 worth knowing the actual language, not just the acronym.",
+    "keywords": ["source records", "alcoa", "retention", "essential records"]
+  },
+  {
+    "id": "A1.3.16",
+    "category": "Essential Records",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.16 \u2014 p.39",
+    "sourcePage": 39,
+    "title": "Sponsor \u2014 Data & Records",
+    "summary": "Covers the sponsor's obligations for data handling, statistical programming, record keeping/retention, and record access throughout the trial.",
+    "appliesToRole": "The sponsor-side counterpart to your own essential documents work \u2014 relevant when reconciling what the sponsor's CTMS expects to see versus your Complion binder.",
+    "keywords": ["data handling", "record keeping", "record access"]
+  },
+  {
+    "id": "A1.1.5",
+    "category": "Essential Records",
+    "citation": "ICH E6(R3), Annex 1 \u00a71.5 \u2014 p.11",
+    "sourcePage": 11,
+    "title": "IRB/IEC \u2014 Records",
+    "summary": "The IRB/IEC must retain records of its procedures, membership, submitted documents, meeting minutes, and correspondence, and make them available to regulatory authorities on request.",
+    "appliesToRole": "Good to know what the IRB is required to keep on their end \u2014 helps you anticipate what they can (and can't) readily provide if asked.",
+    "keywords": ["irb records", "meeting minutes", "membership list"]
+  },
+  {
+    "id": "App.C",
+    "category": "Essential Records",
+    "citation": "ICH E6(R3), Appendix C \u2014 p.63",
+    "sourcePage": 63,
+    "title": "Appendix C \u2014 Essential Records for Trial Conduct",
+    "summary": "The definitive list of essential records for a clinical trial, organized by when they're generated, and guidance on managing and retaining them.",
+    "appliesToRole": "This is effectively the official version of your Complion binder structure \u2014 worth comparing directly against your site's document checklist.",
+    "keywords": ["essential documents", "complion", "regulatory binder", "appendix c"]
+  },
+  {
+    "id": "App.A",
+    "category": "Essential Records",
+    "citation": "ICH E6(R3), Appendix A \u2014 p.52",
+    "sourcePage": 52,
+    "title": "Appendix A \u2014 Investigator's Brochure",
+    "summary": "Defines the required content of the Investigator's Brochure: physical/chemical properties, nonclinical data, and clinical data on the investigational product.",
+    "appliesToRole": "One of the core essential documents you keep current in the binder \u2014 IB updates can trigger re-consent or safety communication to participants.",
+    "keywords": ["investigator's brochure", "ib", "essential document"]
+  },
+  {
+    "id": "A1.3.10",
+    "category": "Inspection Readiness",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.10 \u2014 p.27",
+    "sourcePage": 27,
+    "title": "Sponsor \u2014 Quality Management & Risk Management",
+    "summary": "The sponsor implements a risk-based quality management system, identifying critical-to-quality (CtQ) factors and managing risk through identification, evaluation, control, communication, and review.",
+    "appliesToRole": "The 'why' behind risk-based monitoring intensity \u2014 a well-run external drug study should be able to point to this kind of proactive risk framework, not just react to problems.",
+    "keywords": ["quality management", "risk management", "ctq factors"]
+  },
+  {
+    "id": "A1.3.11",
+    "category": "Inspection Readiness",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.11 \u2014 p.29",
+    "sourcePage": 29,
+    "title": "Sponsor \u2014 Quality Assurance, Quality Control & Audit",
+    "summary": "The sponsor establishes QA/QC processes to ensure compliance with protocol, GCP, and regulatory requirements. Audits are independent of routine monitoring and evaluate whether trial processes are appropriate.",
+    "appliesToRole": "This is why a CRA's audit checklist looks the way it does \u2014 useful to read once so an audit request doesn't feel arbitrary.",
+    "keywords": ["quality assurance", "quality control", "audit", "cra"]
+  },
+  {
+    "id": "A1.3.11.4",
+    "category": "Inspection Readiness",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.11.4 \u2014 p.30",
+    "sourcePage": 30,
+    "title": "Sponsor \u2014 Monitoring",
+    "summary": "Monitoring verifies participant rights/safety/well-being and data reliability, and includes site monitoring, centralized monitoring, and a risk-tailored monitoring plan.",
+    "appliesToRole": "Explains what a monitor is actually checking during a site visit \u2014 knowing the categories (site selection, IP management, data verification) helps you prep the right materials in advance.",
+    "keywords": ["monitoring", "site visit", "monitoring plan", "sdv"]
+  },
+  {
+    "id": "A1.3.12",
+    "category": "Inspection Readiness",
+    "citation": "ICH E6(R3), Annex 1 \u00a73.12 \u2014 p.35",
+    "sourcePage": 35,
+    "title": "Sponsor \u2014 Noncompliance",
+    "summary": "Noncompliance requires appropriate, proportionate action. Serious noncompliance (significantly affecting participant rights/safety or data reliability) requires root cause analysis, CAPA, and notification to the regulatory authority and/or IRB/IEC.",
+    "appliesToRole": "The formal basis for a CAPA (corrective and preventive action) process \u2014 relevant if a finding ever comes out of a monitoring visit or internal audit.",
+    "keywords": ["noncompliance", "capa", "root cause analysis", "serious noncompliance"]
+  }
+]

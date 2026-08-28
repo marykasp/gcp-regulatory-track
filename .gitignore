@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# notes/ is its own separate, independently version-controlled folder —
+# see docs/note-subsection-template.md and the README for setup.
+# The outer (public) repo doesn't track anything inside it, including its
+# own nested .git — that's intentional, not an oversight.
+notes/
