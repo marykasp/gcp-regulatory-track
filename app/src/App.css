@@ -16,6 +16,9 @@
   --cat-safety-reporting: #a84f39;
   --cat-essential-records: #56724b;
   --cat-inspection-readiness: #7a5c3e;
+  --cat-start-up: #35608d;
+  --cat-implementation: #4b2e70;
+  --cat-closure: #56724b;
 
   --radius: 3px;
   --font-display: "Fraunces", Georgia, serif;
@@ -463,3 +466,6 @@ body {
   color: var(--ink);
   margin-bottom: 6px;
 }
+
+
+.course-switch { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.12); }

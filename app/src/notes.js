@@ -1,30 +1,24 @@
-// Loads every markdown file in ../../notes/<lesson-folder>/*.md (your Typora/VS
-// Code notes) into the app at build/dev time. Vite re-triggers this on file
-// save, so editing a .md file and rebuilding (or refreshing in dev mode)
-// updates the app automatically. Files living directly in notes/ (not inside
-// a lesson folder), like the template, are intentionally not matched here.
-const rawModules = import.meta.glob("../../notes/*/*.md", {
+// Loads every markdown file in ../../notes/<course>/<topic-folder>/*.md
+// (your Typora / VS Code notes) into the app at build/dev time.
+//
+//   notes/gcp/regulatory-role/01-overview.md
+//   notes/socra/start-up/01-protocol-development.md
+//
+// Files directly in notes/ or notes/<course>/ (READMEs, templates) are
+// intentionally not matched by the glob.
+const rawModules = import.meta.glob("../../notes/*/*/*.md", {
   eager: true,
   query: "?raw",
   import: "default",
 });
 
-// folder name -> category label (matches the six lesson tabs)
-const FOLDER_TO_CATEGORY = {
-  "regulatory-role": "Regulatory Role",
-  "submissions": "Submissions",
-  "protocol-amendment": "Protocol Amendment",
-  "safety-reporting": "Safety Reporting",
-  "essential-records": "Essential Records",
-  "inspection-readiness": "Inspection Readiness",
-};
-
 function parsePath(path) {
-  // ".../notes/<folder>/<filename>.md"
+  // ".../notes/<course>/<folder>/<filename>.md"
   const parts = path.split("/");
   const filename = parts.pop();
   const folder = parts.pop();
-  return { folder, filename };
+  const course = parts.pop();
+  return { course, folder, filename };
 }
 
 function extractTitle(content, filename) {
@@ -38,19 +32,19 @@ function extractTitle(content, filename) {
   return { title, body: content };
 }
 
-// { "Regulatory Role": [ { slug, title, body, filename }, ... ], ... }
-export const notesByCategory = Object.entries(rawModules).reduce((acc, [path, content]) => {
-  const { folder, filename } = parsePath(path);
-  const category = FOLDER_TO_CATEGORY[folder];
-  if (!category) return acc;
-
+// { gcp: { "regulatory-role": [ {slug,title,body,filename}, ... ] }, socra: { "start-up": [...] } }
+export const notesByCourse = Object.entries(rawModules).reduce((acc, [path, content]) => {
+  const { course, folder, filename } = parsePath(path);
   const { title, body } = extractTitle(content, filename);
   const slug = filename.replace(/\.md$/, "");
 
-  if (!acc[category]) acc[category] = [];
-  acc[category].push({ slug, title, body, filename });
+  acc[course] ??= {};
+  acc[course][folder] ??= [];
+  acc[course][folder].push({ slug, title, body, filename });
   return acc;
 }, {});
 
-// keep subsections in filename order (01-overview, 02-..., etc.) within each lesson
-Object.values(notesByCategory).forEach((list) => list.sort((a, b) => a.filename.localeCompare(b.filename)));
+// keep subsections in filename order (01-..., 02-...) within each folder
+Object.values(notesByCourse).forEach((folders) =>
+  Object.values(folders).forEach((list) => list.sort((a, b) => a.filename.localeCompare(b.filename)))
+);
