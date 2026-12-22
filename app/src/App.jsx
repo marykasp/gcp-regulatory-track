@@ -25,16 +25,56 @@ const COURSES = {
     categories: [
       // areas = which exam area(s) the chapter belongs to.
       // PLACEHOLDERS: check each against your guide / SOCRA's outline.
-      { folder: "01-ethics-guidelines", name: "1. Ethical Codes & Guidelines", areas: ["start-up"] },
-      { folder: "02-federal-regulation-framework", name: "2. Federal Regulation Framework", areas: ["start-up"] },
-      { folder: "03-irb-and-consent", name: "3. IRB & Consent", areas: ["start-up", "implementation"] },
-      { folder: "04-protocol-and-essential-documents", name: "4. Protocol & Essential Documents", areas: ["start-up"] },
-      { folder: "05-ind-and-ide-applications", name: "5. IND & IDE Applications", areas: ["start-up"] },
-      { folder: "06-investigator-and-sponsor-responsibilities", name: "6. Investigator vs. Sponsor", areas: ["start-up", "implementation"] },
-      { folder: "07-study-implementation", name: "7. Study Implementation", areas: ["implementation"] },
-      { folder: "08-safety-and-reporting", name: "8. Safety & Reporting", areas: ["implementation"] },
-      { folder: "09-quality-assurance-and-monitoring", name: "9. QA & Monitoring", areas: ["implementation"] },
-      { folder: "10-study-closure", name: "10. Study Closure", areas: ["closure"] },
+      {
+        folder: "01-ethics-guidelines",
+        name: "1. Ethical Codes & Guidelines",
+        areas: ["start-up"],
+      },
+      {
+        folder: "02-federal-regulation-framework",
+        name: "2. Federal Regulation Framework",
+        areas: ["start-up"],
+      },
+      {
+        folder: "03-irb-and-consent",
+        name: "3. IRB & Consent",
+        areas: ["start-up", "implementation"],
+      },
+      {
+        folder: "04-protocol-and-essential-documents",
+        name: "4. Protocol & Essential Documents",
+        areas: ["start-up"],
+      },
+      {
+        folder: "05-ind-and-ide-applications",
+        name: "5. IND & IDE Applications",
+        areas: ["start-up"],
+      },
+      {
+        folder: "06-investigator-and-sponsor-responsibilities",
+        name: "6. Investigator vs. Sponsor",
+        areas: ["start-up", "implementation"],
+      },
+      {
+        folder: "07-study-implementation",
+        name: "7. Study Implementation",
+        areas: ["implementation"],
+      },
+      {
+        folder: "08-safety-and-reporting",
+        name: "8. Safety & Reporting",
+        areas: ["implementation"],
+      },
+      {
+        folder: "09-quality-assurance-and-monitoring",
+        name: "9. QA & Monitoring",
+        areas: ["implementation"],
+      },
+      {
+        folder: "10-study-closure",
+        name: "10. Study Closure",
+        areas: ["closure"],
+      },
     ],
   },
 };
@@ -54,25 +94,61 @@ function AreaTags({ areas }) {
       {areas.map(
         (a) =>
           AREAS[a] && (
-            <span key={a} className="area-tag" style={{ "--area-color": AREAS[a].color }}>
+            <span
+              key={a}
+              className="area-tag"
+              style={{ "--area-color": AREAS[a].color }}
+            >
               {AREAS[a].label}
             </span>
-          )
+          ),
       )}
     </span>
   );
 }
 
 // fallback colors for tabs that have no --cat-<folder> color in App.css
-const PALETTE = ["#35608d", "#4b2e70", "#56724b", "#a84f39", "#7a5c3e", "#c98a2c"];
+const PALETTE = [
+  "#35608d",
+  "#4b2e70",
+  "#56724b",
+  "#a84f39",
+  "#7a5c3e",
+  "#c98a2c",
+];
 
-const PDF_URL = "https://database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106.pdf";
+const PDF_URL =
+  "https://database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106.pdf";
 
 function categorySlug(cat) {
-  return cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return cat
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 marked.setOptions({ gfm: true, breaks: false });
+
+// Callouts: a blockquote whose first line is   > 💡 **Some title**
+// is shown as a highlighted box. In Typora it is just a normal quote.
+marked.use({
+  renderer: {
+    blockquote(quote) {
+      const m = quote.match(
+        /^\s*<p>\s*💡\s*<strong>([^<]+)<\/strong>\s*(?:<br\s*\/?>)?\s*([\s\S]*?)<\/p>([\s\S]*)$/,
+      );
+      if (!m) return `<blockquote>${quote}</blockquote>\n`;
+      const [, title, firstLine, rest] = m;
+      const intro = firstLine.trim() ? `<p>${firstLine.trim()}</p>` : "";
+      return (
+        `<aside class="callout">` +
+        `<div class="callout-title"><span class="callout-icon" aria-hidden="true">💡</span>${title}</div>` +
+        `<div class="callout-body">${intro}${rest}</div>` +
+        `</aside>\n`
+      );
+    },
+  },
+});
 
 function SectionCard({ section }) {
   const slug = categorySlug(section.category);
@@ -80,7 +156,10 @@ function SectionCard({ section }) {
   return (
     <div className="card">
       <div className="card-top">
-        <span className="stamp" style={{ "--stamp-color": `var(--cat-${slug})` }}>
+        <span
+          className="stamp"
+          style={{ "--stamp-color": `var(--cat-${slug})` }}
+        >
           {section.id}
         </span>
         <div className="card-title-group">
@@ -121,8 +200,12 @@ function LessonNotes({ courseKey, category }) {
     setActiveSlug(subsections?.[0]?.slug);
   }
 
-  const active = subsections?.find((s) => s.slug === activeSlug) || subsections?.[0];
-  const html = useMemo(() => (active ? marked.parse(active.body) : ""), [active]);
+  const active =
+    subsections?.find((s) => s.slug === activeSlug) || subsections?.[0];
+  const html = useMemo(
+    () => (active ? marked.parse(active.body) : ""),
+    [active],
+  );
 
   if (!subsections || subsections.length === 0) {
     return (
@@ -130,7 +213,10 @@ function LessonNotes({ courseKey, category }) {
         <span className="lesson-notes-label">My notes</span>
         <p>
           No notes found here yet. Add a markdown file such as{" "}
-          <code>notes/{courseKey}/{category.folder}/01-overview.md</code>.
+          <code>
+            notes/{courseKey}/{category.folder}/01-overview.md
+          </code>
+          .
         </p>
       </div>
     );
@@ -138,7 +224,10 @@ function LessonNotes({ courseKey, category }) {
 
   return (
     <div className="lesson-notes">
-      <button className="lesson-notes-header" onClick={() => setOpen((v) => !v)}>
+      <button
+        className="lesson-notes-header"
+        onClick={() => setOpen((v) => !v)}
+      >
         <span className="lesson-notes-title">
           <span className="lesson-notes-label">✎ My notes</span>
           <AreaTags areas={category.areas} />
@@ -162,10 +251,16 @@ function LessonNotes({ courseKey, category }) {
             </div>
           )}
 
-          <div className="lesson-notes-body" dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            className="lesson-notes-body"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
           <div className="lesson-notes-footer">
-            Edit this in Typora or VS Code (<code>notes/{courseKey}/{category.folder}/{active.filename}</code>)
-            and save — it updates here automatically.
+            Edit this in Typora or VS Code (
+            <code>
+              notes/{courseKey}/{category.folder}/{active.filename}
+            </code>
+            ) and save — it updates here automatically.
           </div>
         </>
       )}
@@ -198,7 +293,7 @@ function Flashcards({ cards, deckLabel, areas }) {
       if (correct) setGotIt((n) => n + 1);
       setFlipped(false);
     },
-    [current]
+    [current],
   );
 
   const restart = () => {
@@ -226,8 +321,9 @@ function Flashcards({ cards, deckLabel, areas }) {
       <div className="fc-empty">
         <div className="fc-empty-title">No flashcards in {deckLabel} yet</div>
         <p>
-          At the bottom of any note, add a <code>## Flashcards</code> section with one card per
-          line, written as <code>Question :: Answer</code>. Save the file and the cards appear here.
+          At the bottom of any note, add a <code>## Flashcards</code> section
+          with one card per line, written as <code>Question :: Answer</code>.
+          Save the file and the cards appear here.
         </p>
       </div>
     );
@@ -251,14 +347,18 @@ function Flashcards({ cards, deckLabel, areas }) {
     <div className="fc">
       <div className="fc-meta">
         <span>
-          {deckLabel} · {gotIt} of {total} learned · {queue.length} left <AreaTags areas={areas} />
+          {deckLabel} · {gotIt} of {total} learned · {queue.length} left{" "}
+          <AreaTags areas={areas} />
         </span>
         <button className="fc-link" onClick={restart}>
           Shuffle &amp; restart
         </button>
       </div>
       <div className="fc-bar">
-        <div className="fc-bar-fill" style={{ width: `${(gotIt / total) * 100}%` }} />
+        <div
+          className="fc-bar-fill"
+          style={{ width: `${(gotIt / total) * 100}%` }}
+        />
       </div>
 
       <button
@@ -269,7 +369,9 @@ function Flashcards({ cards, deckLabel, areas }) {
         <span className="fc-side">{flipped ? "Answer" : "Question"}</span>
         <span
           className="fc-text"
-          dangerouslySetInnerHTML={{ __html: marked.parseInline(flipped ? current.a : current.q) }}
+          dangerouslySetInnerHTML={{
+            __html: marked.parseInline(flipped ? current.a : current.q),
+          }}
         />
         <span className="fc-from">From: {current.from}</span>
       </button>
@@ -279,13 +381,19 @@ function Flashcards({ cards, deckLabel, areas }) {
           <button className="fc-btn" onClick={() => answer(false)}>
             Missed it (1)
           </button>
-          <button className="fc-btn fc-btn-primary" onClick={() => answer(true)}>
+          <button
+            className="fc-btn fc-btn-primary"
+            onClick={() => answer(true)}
+          >
             Got it (2)
           </button>
         </div>
       ) : (
         <div className="fc-actions">
-          <button className="fc-btn fc-btn-primary" onClick={() => setFlipped(true)}>
+          <button
+            className="fc-btn fc-btn-primary"
+            onClick={() => setFlipped(true)}
+          >
             Show answer (Space)
           </button>
         </div>
@@ -305,21 +413,35 @@ export default function App() {
   const hasAllTab = course.hasReference || mode === "cards";
   const hasAreas = course.categories.some((c) => c.areas?.length);
   // chapters shown in the rail (filtered by the exam-area chips)
-  const visibleCategories = course.categories.filter((c) => !areaFilter || c.areas?.includes(areaFilter));
+  const visibleCategories = course.categories.filter(
+    (c) => !areaFilter || c.areas?.includes(areaFilter),
+  );
 
   function switchCourse(key) {
     setCourseKey(key);
     setQuery("");
     setAreaFilter(null);
     // GCP opens on the "All Sections" overview; note-only courses open on their first tab
-    setActiveFolder(COURSES[key].hasReference || mode === "cards" ? "All" : COURSES[key].categories[0].folder);
+    setActiveFolder(
+      COURSES[key].hasReference || mode === "cards"
+        ? "All"
+        : COURSES[key].categories[0].folder,
+    );
   }
 
   function pickArea(area) {
     setAreaFilter(area);
-    const visible = course.categories.filter((c) => !area || c.areas?.includes(area));
-    if (activeFolder !== "All" && !visible.some((c) => c.folder === activeFolder)) {
-      setActiveFolder(visible[0]?.folder ?? (course.hasReference || mode === "cards" ? "All" : ""));
+    const visible = course.categories.filter(
+      (c) => !area || c.areas?.includes(area),
+    );
+    if (
+      activeFolder !== "All" &&
+      !visible.some((c) => c.folder === activeFolder)
+    ) {
+      setActiveFolder(
+        visible[0]?.folder ??
+          (course.hasReference || mode === "cards" ? "All" : ""),
+      );
     }
   }
 
@@ -334,14 +456,20 @@ export default function App() {
   // flashcards for the selected deck ("All" = every folder in this course)
   const deckCards = useMemo(() => {
     const byFolder = flashcardsByCourse[courseKey] || {};
-    if (activeFolder === "All") return visibleCategories.flatMap((c) => byFolder[c.folder] || []);
+    if (activeFolder === "All")
+      return visibleCategories.flatMap((c) => byFolder[c.folder] || []);
     return byFolder[activeFolder] || [];
   }, [courseKey, activeFolder, course, areaFilter]);
 
-  const cardCount = (folder) => (flashcardsByCourse[courseKey]?.[folder] || []).length;
-  const totalCards = visibleCategories.reduce((n, c) => n + cardCount(c.folder), 0);
+  const cardCount = (folder) =>
+    (flashcardsByCourse[courseKey]?.[folder] || []).length;
+  const totalCards = visibleCategories.reduce(
+    (n, c) => n + cardCount(c.folder),
+    0,
+  );
 
-  const activeCategory = course.categories.find((c) => c.folder === activeFolder) || null;
+  const activeCategory =
+    course.categories.find((c) => c.folder === activeFolder) || null;
 
   const counts = useMemo(() => {
     const out = {};
@@ -354,10 +482,17 @@ export default function App() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sections.filter((s) => {
-      const matchesCategory = !activeCategory || s.category === activeCategory.name;
+      const matchesCategory =
+        !activeCategory || s.category === activeCategory.name;
       if (!matchesCategory) return false;
       if (!q) return true;
-      const haystack = [s.id, s.title, s.summary, s.appliesToRole, ...(s.keywords || [])]
+      const haystack = [
+        s.id,
+        s.title,
+        s.summary,
+        s.appliesToRole,
+        ...(s.keywords || []),
+      ]
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
@@ -386,17 +521,30 @@ export default function App() {
         </div>
 
         <div className="mode-switch" role="tablist" aria-label="Study mode">
-          <button className={`mode-btn ${mode === "notes" ? "active" : ""}`} onClick={() => switchMode("notes")}>
+          <button
+            className={`mode-btn ${mode === "notes" ? "active" : ""}`}
+            onClick={() => switchMode("notes")}
+          >
             Notes
           </button>
-          <button className={`mode-btn ${mode === "cards" ? "active" : ""}`} onClick={() => switchMode("cards")}>
+          <button
+            className={`mode-btn ${mode === "cards" ? "active" : ""}`}
+            onClick={() => switchMode("cards")}
+          >
             Flashcards
           </button>
         </div>
 
         {hasAreas && (
-          <div className="area-filter" role="group" aria-label="Filter chapters by exam area">
-            <button className={`area-chip ${areaFilter === null ? "active" : ""}`} onClick={() => pickArea(null)}>
+          <div
+            className="area-filter"
+            role="group"
+            aria-label="Filter chapters by exam area"
+          >
+            <button
+              className={`area-chip ${areaFilter === null ? "active" : ""}`}
+              onClick={() => pickArea(null)}
+            >
               All areas
             </button>
             {Object.entries(AREAS).map(([key, a]) => (
@@ -420,13 +568,23 @@ export default function App() {
             onClick={() => setActiveFolder("All")}
           >
             <span className="tab-dot" style={{ background: "var(--ink)" }} />
-            <span className="tab-label">{mode === "cards" ? (areaFilter ? "All decks in area" : "All decks") : "All Sections"}</span>
-            <span className="tab-count">{mode === "cards" ? totalCards : sections.length}</span>
+            <span className="tab-label">
+              {mode === "cards"
+                ? areaFilter
+                  ? "All decks in area"
+                  : "All decks"
+                : "All Sections"}
+            </span>
+            <span className="tab-count">
+              {mode === "cards" ? totalCards : sections.length}
+            </span>
           </button>
         )}
 
         {visibleCategories.map((c, i) => {
-          const color = AREAS[c.areas?.[0]]?.color ?? `var(--cat-${c.folder}, ${PALETTE[i % PALETTE.length]})`;
+          const color =
+            AREAS[c.areas?.[0]]?.color ??
+            `var(--cat-${c.folder}, ${PALETTE[i % PALETTE.length]})`;
           return (
             <button
               key={c.folder}
@@ -442,13 +600,17 @@ export default function App() {
               {mode === "cards" ? (
                 <span className="tab-count">{cardCount(c.folder)}</span>
               ) : (
-                course.hasReference && <span className="tab-count">{counts[c.name] || 0}</span>
+                course.hasReference && (
+                  <span className="tab-count">{counts[c.name] || 0}</span>
+                )
               )}
             </button>
           );
         })}
         {areaFilter && visibleCategories.length === 0 && (
-          <div className="rail-empty">No chapters are tagged {AREAS[areaFilter].label} yet.</div>
+          <div className="rail-empty">
+            No chapters are tagged {AREAS[areaFilter].label} yet.
+          </div>
         )}
       </nav>
 
@@ -461,8 +623,8 @@ export default function App() {
               activeCategory
                 ? activeCategory.name
                 : areaFilter
-                ? `${AREAS[areaFilter].label} chapters (all decks)`
-                : `${course.label} (all decks)`
+                  ? `${AREAS[areaFilter].label} chapters (all decks)`
+                  : `${course.label} (all decks)`
             }
             areas={activeCategory?.areas}
           />
@@ -480,7 +642,9 @@ export default function App() {
           </div>
         )}
 
-        {mode === "notes" && activeCategory && <LessonNotes courseKey={courseKey} category={activeCategory} />}
+        {mode === "notes" && activeCategory && (
+          <LessonNotes courseKey={courseKey} category={activeCategory} />
+        )}
 
         {mode === "notes" && course.hasReference && (
           <>
@@ -492,7 +656,9 @@ export default function App() {
             {filtered.length === 0 ? (
               <div className="empty-state">
                 <div className="empty-state-title">No matching sections</div>
-                <div>Try a different search term or clear the category filter.</div>
+                <div>
+                  Try a different search term or clear the category filter.
+                </div>
               </div>
             ) : (
               <div className="cards">
